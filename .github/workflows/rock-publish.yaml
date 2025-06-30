@@ -23,7 +23,7 @@ jobs:
 
       - name: Install rockcraft
         run: |
-          sudo snap install rockcraft --classic --channel stable
+          sudo snap install rockcraft --classic --channel edge
         
       - uses: actions/download-artifact@v4
         with:
@@ -38,7 +38,7 @@ jobs:
             --insecure-policy \
             copy \
             oci-archive:"${rock_file}" \
-            docker-daemon:"ghcr.io/ellanetworks/${image_name}:${version}"
-          docker tag ghcr.io/ellanetworks/${image_name}:${version} ghcr.io/ellanetworks/${image_name}:latest
-          docker push ghcr.io/ellanetworks/${image_name}:${version}
-          docker push ghcr.io/ellanetworks/${image_name}:latest
+            docker-daemon:"ghcr.io/gruyaume/${image_name}:${version}"
+          docker tag ghcr.io/gruyaume/${image_name}:${version} ghcr.io/gruyaume/${image_name}:latest
+          docker push ghcr.io/gruyaume/${image_name}:${version}
+          docker push ghcr.io/gruyaume/${image_name}:latest

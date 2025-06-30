@@ -16,7 +16,7 @@ jobs:
       - uses: canonical/craft-actions/rockcraft-pack@91513c1bae43bc871c85ea2fdf2ac7eed91034f9 # main
         id: rockcraft
         with:
-          rockcraft-channel: stable
+          rockcraft-channel: edge
 
       - name: Upload container image to GitHub Artifact
         uses: actions/upload-artifact@v4
