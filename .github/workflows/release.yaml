@@ -1,0 +1,21 @@
+name: Release workflow
+
+permissions:
+  contents: read
+  packages: write
+  security-events: write
+
+on:
+  push:
+    tags:
+      - 'v*'
+  release:
+    types: [published]
+
+jobs: 
+  rock-build:
+    uses: ./.github/workflows/rock-build.yaml
+  rock-publish:
+    needs: [rock-build]
+    uses: ./.github/workflows/rock-publish.yaml
+    secrets: inherit
