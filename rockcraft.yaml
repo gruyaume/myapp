@@ -1,7 +1,7 @@
 name: myapp
 base: bare
 build-base: ubuntu@24.04
-version: 0.0.1
+adopt-info: myapp-release-data
 summary: MyApp is a simple Go web application that responds with "MyApp".
 description: MyApp is a simple Go web application that responds with "MyApp".
 platforms:
@@ -24,3 +24,10 @@ parts:
       - go/1.24/stable
     stage-packages:
       - libc6_libs
+
+  myapp-release-data:
+    plugin: nil
+    source: .
+    override-build: |
+      version="$(cat version/VERSION)"
+      craftctl set version="$version"
